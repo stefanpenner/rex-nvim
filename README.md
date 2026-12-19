@@ -19,6 +19,12 @@
 
 ---
 
+## Demo
+
+<p align="center">
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" width="1060" alt="Clicking a file link in Rex opens Neovim in a floating overlay and :q closes it cleanly" /></a>
+</p>
+
 ## Highlights
 
 - **Zero dependencies** — tiny native Swift app (`RexNvim.app`) and UTI CLI (`rex-nvim-register`), ad-hoc signed locally.
