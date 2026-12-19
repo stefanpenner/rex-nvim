@@ -19,50 +19,12 @@
 
 ---
 
-## What it does
+## Highlights
 
-**rex-nvim** ships a tiny, zero-dependency native Swift macOS helper app (**`RexNvim.app`**) and UTI registration tool (**`rex-nvim-register`**) so clicking any `file://` hyperlink in Rex (from Claude Code, Codex, compiler diagnostics, or Finder) opens the file in Neovim right inside your active Rex session:
-
-- **Zero Dock flicker, zero Xcode wait** — `RexNvim.app` runs as a native `LSUIElement` agent (`~10 ms` launch), hands off to your local Rex server over its Unix socket, and exits cleanly half a second later.
-- **Floating overlay by default** — opens Neovim in a centered `[0.06, 0.06, 0.88, 0.88]` Rex floating layer with `exit.on_completion = true` so `:q` dismisses the overlay and drops you straight back where you were. Also supports **split** and **tab** modes via config.
-- **Repo-root aware** — walks upward from the clicked file to the nearest `.git` root (or falls back to the file's directory) so Neovim's LSP, git signs, and fuzzy finders immediately see the full project.
-- **Active-session routing** — reads Rex's `Workspace.lastFocusedSession` (with window-title and active-session fallbacks), and activates or launches Rex when files are opened from Finder or another app.
-- **Reversible by design** — `rex-nvim-register` backs up every previous macOS file association to `~/.config/rex-nvim/previous-handlers.json` before changing anything, so `rex-nvim-register restore` reverts cleanly in one command.
-
-## Why
-
-When you `Cmd+Click` a `file://` link inside Rex on macOS, Rex delegates the URL directly to `NSWorkspace.shared.open`. On a typical developer Mac, LaunchServices hands those files to heavy or mismatched apps:
-
-| File types | Stock macOS default | With `rex-nvim` |
-|---|---|---|
-| `.md`, `.c`, `.h`, `.cpp`, `.py`, `.json`, `.yaml`, `.swift`, `.sh` | **Xcode.app** (~3–8 s cold launch, steals focus) | **Neovim in Rex** (instant floating overlay) |
-| `.ts`, `.mts` | **Video player** (`public.mpeg-2-transport-stream`) | **Neovim in Rex** |
-| `.js`, `.mjs`, `.css` | **Chrome / Safari** | **Neovim in Rex** |
-| `.rs`, `.go`, `.lua`, `.zig`, `.toml`, `.env`, `.bazel` | **External GUI IDE** or **no handler** | **Neovim in Rex** |
-| `.html`, `.pdf`, `.png`, `.csv`, archives | Unchanged (browser / Preview / Numbers) | **Untouched** (never claims `public.data` or `public.html`) |
-
-## How It Works
-
-```text
-STOCK MACOS (slow: external GUI app per file type)
-─────────────────────────────────────────────────────────────────────────────
-Cmd+Click file:///repo/src/main.rs
-  └─▶ Rex ─▶ NSWorkspace.open ─▶ LaunchServices ─▶ Xcode.app (3–8 s, leaves Rex)
-
-
-REX-NVIM (fast: stays inside your active Rex session)
-─────────────────────────────────────────────────────────────────────────────
-Cmd+Click file:///repo/src/main.rs
-  └─▶ Rex ─▶ NSWorkspace.open ─▶ RexNvim.app (LSUIElement · ~10 ms)
-                                   ├─ 1. Parse path + optional :line[:col] / #Lline
-                                   ├─ 2. Walk upward to nearest .git root for cwd
-                                   ├─ 3. Resolve active Rex session
-                                   │     ├─ Workspace.lastFocusedSession (UserDefaults)
-                                   │     ├─ Frontmost Rex window title ("... - <label>")
-                                   │     └─ First live session (or `rex new`)
-                                   └─ 4. `rex api call -s <id> session.new_layer -`
-                                         └─▶ Floating Neovim overlay (:q closes layer)
-```
+- **Zero dependencies** — tiny native Swift app (`RexNvim.app`) and UTI CLI (`rex-nvim-register`), ad-hoc signed locally.
+- **Scoped to code & text** — claims 87 developer UTIs (`.md`, `.rs`, `.c`, `.py`, `.ts`, `.js`, `.json`, `.yaml`, `.toml`, `.sh`, `.swift`, etc.) without touching `.html`, `.pdf`, images, or spreadsheets.
+- **Reversible** — backs up your prior handlers to `~/.config/rex-nvim/previous-handlers.json` before changing anything (`rex-nvim-register restore` reverts in one command).
+- **Configurable** — defaults to a floating overlay (`:q` closes it), with `split` and `tab` modes available in `~/.config/rex-nvim/config.json`.
 
 ## Install
 
