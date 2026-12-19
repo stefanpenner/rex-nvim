@@ -22,15 +22,8 @@
 ## Demo
 
 <p align="center">
-  <a href="assets/demo.mp4"><img src="assets/demo.gif" width="1060" alt="Clicking a file link in Rex opens Neovim in a floating overlay and :q closes it cleanly" /></a>
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" width="760" alt="Clicking a file link in Rex opens Neovim in a floating overlay and :q closes it cleanly" /></a>
 </p>
-
-## Highlights
-
-- **Zero dependencies** — tiny native Swift app (`RexNvim.app`) and UTI CLI (`rex-nvim-register`), ad-hoc signed locally.
-- **Scoped to code & text** — claims 87 developer UTIs (`.md`, `.rs`, `.c`, `.py`, `.ts`, `.js`, `.json`, `.yaml`, `.toml`, `.sh`, `.swift`, etc.) without touching `.html`, `.pdf`, images, or spreadsheets.
-- **Reversible** — backs up your prior handlers to `~/.config/rex-nvim/previous-handlers.json` before changing anything (`rex-nvim-register restore` reverts in one command).
-- **Configurable** — defaults to a floating overlay (`:q` closes it), with `split` and `tab` modes available in `~/.config/rex-nvim/config.json`.
 
 ## Install
 
