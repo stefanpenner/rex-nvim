@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 280" width="1140" height="280" role="img" aria-label="rex-nvim geometric emblem showing a Neovim ribbon prism inside a floating Rex terminal frame">
+  <defs>
+    <linearGradient id="traceL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#3fb950" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="traceR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#3fb950" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="traceDimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="traceDimR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#56d364"/>
+      <stop offset="52%" stop-color="#39d3b0"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+    <linearGradient id="nvimLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="nvimRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#56d364" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#238636" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="nvimDiag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#39d3b0" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#56d364" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#39d3b0" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#58a6ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1140" height="280" fill="#0d1117"/>
+  <ellipse cx="570" cy="140" rx="230" ry="118" fill="url(#glow)"/>
+
+  <!-- Left schematic circuit traces -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 70 140 L 456 140" stroke="url(#traceL)" stroke-width="1.5"/>
+    <path d="M 120 112 L 320 112 L 348 140" stroke="url(#traceL)" stroke-width="1.2"/>
+    <path d="M 120 168 L 320 168 L 348 140" stroke="url(#traceL)" stroke-width="1.2"/>
+    <path d="M 190 88 L 368 88 L 396 116 L 456 116" stroke="url(#traceDimL)" stroke-width="1.1"/>
+    <path d="M 190 192 L 368 192 L 396 164 L 456 164" stroke="url(#traceDimL)" stroke-width="1.1"/>
+    <path d="M 270 64 L 414 64 L 444 94 L 456 94" stroke="url(#traceDimL)" stroke-width="1"/>
+    <path d="M 270 216 L 414 216 L 444 186 L 456 186" stroke="url(#traceDimL)" stroke-width="1"/>
+  </g>
+
+  <!-- Right schematic circuit traces -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 684 140 L 1070 140" stroke="url(#traceR)" stroke-width="1.5"/>
+    <path d="M 792 140 L 820 112 L 1020 112" stroke="url(#traceR)" stroke-width="1.2"/>
+    <path d="M 792 140 L 820 168 L 1020 168" stroke="url(#traceR)" stroke-width="1.2"/>
+    <path d="M 684 116 L 744 116 L 772 88 L 950 88" stroke="url(#traceDimR)" stroke-width="1.1"/>
+    <path d="M 684 164 L 744 164 L 772 192 L 950 192" stroke="url(#traceDimR)" stroke-width="1.1"/>
+    <path d="M 684 94 L 696 94 L 726 64 L 870 64" stroke="url(#traceDimR)" stroke-width="1"/>
+    <path d="M 684 186 L 696 186 L 726 216 L 870 216" stroke="url(#traceDimR)" stroke-width="1"/>
+  </g>
+
+  <!-- Subtle precision ruler ticks -->
+  <g stroke="#30363d" stroke-width="1">
+    <path d="M 250 100 v 6 M 258 102 v 4 M 266 102 v 4 M 274 100 v 6 M 282 102 v 4 M 290 102 v 4 M 298 100 v 6"/>
+    <path d="M 250 174 v 6 M 258 174 v 4 M 266 174 v 4 M 274 174 v 6 M 282 174 v 4 M 290 174 v 4 M 298 174 v 6"/>
+    <path d="M 842 100 v 6 M 850 102 v 4 M 858 102 v 4 M 866 100 v 6 M 874 102 v 4 M 882 102 v 4 M 890 100 v 6"/>
+    <path d="M 842 174 v 6 M 850 174 v 4 M 858 174 v 4 M 866 174 v 6 M 874 174 v 4 M 882 174 v 4 M 890 174 v 6"/>
+  </g>
+
+  <!-- Schematic nodes -->
+  <g>
+    <circle cx="320" cy="112" r="3" fill="#0d1117" stroke="#56d364" stroke-width="1.4"/>
+    <circle cx="320" cy="168" r="3" fill="#0d1117" stroke="#58a6ff" stroke-width="1.4"/>
+    <circle cx="396" cy="116" r="2.6" fill="#e3b341"/>
+    <circle cx="396" cy="164" r="2.6" fill="#58a6ff"/>
+    <circle cx="348" cy="140" r="3.2" fill="#0d1117" stroke="#39d3b0" stroke-width="1.4"/>
+
+    <circle cx="820" cy="112" r="3" fill="#0d1117" stroke="#58a6ff" stroke-width="1.4"/>
+    <circle cx="820" cy="168" r="3" fill="#0d1117" stroke="#56d364" stroke-width="1.4"/>
+    <circle cx="744" cy="116" r="2.6" fill="#56d364"/>
+    <circle cx="744" cy="164" r="2.6" fill="#e3b341"/>
+    <circle cx="792" cy="140" r="3.2" fill="#0d1117" stroke="#39d3b0" stroke-width="1.4"/>
+  </g>
+
+  <!-- Outer background Rex terminal shell frame -->
+  <rect x="456" y="42" width="228" height="196" rx="14" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="1.4"/>
+  <line x1="456" y1="68" x2="684" y2="68" stroke="#30363d" stroke-width="1"/>
+  <circle cx="474" cy="55" r="3.2" fill="#30363d"/>
+  <circle cx="486" cy="55" r="3.2" fill="#30363d"/>
+  <circle cx="498" cy="55" r="3.2" fill="#30363d"/>
+
+  <!-- Inner floating Rex overlay layer (the signature floating pane) -->
+  <rect x="478" y="60" width="184" height="160" rx="11" fill="#0d1117" fill-opacity="0.96" stroke="url(#frameGrad)" stroke-width="2"/>
+  <line x1="478" y1="82" x2="662" y2="82" stroke="#21262d" stroke-width="1"/>
+  <circle cx="494" cy="71" r="2.8" fill="#56d364"/>
+  <circle cx="505" cy="71" r="2.8" fill="#39d3b0"/>
+  <circle cx="516" cy="71" r="2.8" fill="#58a6ff"/>
+  <rect x="614" y="68" width="34" height="6" rx="3" fill="#21262d"/>
+
+  <!-- Geometric Neovim-inspired folded ribbon prism centered in floating overlay -->
+  <g transform="translate(570, 151)">
+    <!-- Subtle inner construction diamond -->
+    <polygon points="0,-54 54,0 0,54 -54,0" fill="none" stroke="#21262d" stroke-width="1"/>
+    <!-- Left vertical pillar -->
+    <polygon points="-38,-36 -16,-50 -16,50 -38,34" fill="url(#nvimLeft)" stroke="#79c0ff" stroke-width="0.9" stroke-opacity="0.6"/>
+    <!-- Right vertical pillar -->
+    <polygon points="16,-50 38,-34 38,36 16,50" fill="url(#nvimRight)" stroke="#7ee787" stroke-width="0.9" stroke-opacity="0.6"/>
+    <!-- Diagonal ribbon connecting left top to right bottom -->
+    <polygon points="-38,-36 -16,-50 38,36 16,50" fill="url(#nvimDiag)" stroke="#e6edf3" stroke-width="0.8" stroke-opacity="0.35"/>
+    <!-- Architectural vertex accent dots -->
+    <circle cx="-16" cy="-50" r="2.4" fill="#e3b341"/>
+    <circle cx="16" cy="50" r="2.4" fill="#e3b341"/>
+    <circle cx="-38" cy="34" r="2" fill="#58a6ff"/>
+    <circle cx="38" cy="-34" r="2" fill="#56d364"/>
+  </g>
+</svg>

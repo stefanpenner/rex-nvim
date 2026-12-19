@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests
+        run: swift test
+      - name: Build RexNvim.app bundle
+        run: make build
+      - name: Verify app bundle structure
+        run: |
+          test -x dist/RexNvim.app/Contents/MacOS/RexNvim
+          test -x dist/RexNvim.app/Contents/MacOS/rex-nvim-register
+          plutil -lint dist/RexNvim.app/Contents/Info.plist
+          codesign --verify --deep --strict dist/RexNvim.app

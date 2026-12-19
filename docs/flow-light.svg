@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" width="1060" height="440" role="img" aria-label="How rex-nvim intercepts clicked file links from Rex via macOS LaunchServices and opens Neovim inside a floating Rex overlay">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+    .h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.015em; }
+    .body { font-size: 12.5px; font-weight: 400; }
+    .code { font-size: 12.5px; font-weight: 600; }
+    .code-sm { font-size: 11.5px; font-weight: 500; }
+    .pill { font-size: 12px; font-weight: 600; }
+    .edge { font-size: 12px; font-weight: 500; }
+    .time { font-size: 10.5px; font-weight: 500; letter-spacing: 0.01em; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="1059" height="439" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Column headers -->
+  <text x="32" y="32" class="sans eyebrow" fill="#656d76">1. CLICK IN REX</text>
+  <text x="32" y="47" class="sans time" fill="#848d97">user clicks OSC 8 file link</text>
+
+  <text x="292" y="32" class="sans eyebrow" fill="#0969da">2. REXNVIM.APP</text>
+  <text x="292" y="47" class="sans time" fill="#848d97">LSUIElement · 0 Dock bounce</text>
+
+  <text x="582" y="32" class="sans eyebrow" fill="#656d76">3. REX SERVER API</text>
+  <text x="582" y="47" class="sans time" fill="#848d97">local Unix socket RPC</text>
+
+  <text x="828" y="32" class="sans eyebrow" fill="#116329">4. FLOATING NVIM</text>
+  <text x="828" y="47" class="sans time" fill="#848d97">instant overlay · :q closes</text>
+
+  <!-- Card 1: Rex Terminal -->
+  <rect x="32" y="68" width="204" height="196" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="50" y="96" class="sans h2" fill="#1f2328">Rex Terminal</text>
+  <text x="50" y="118" class="sans body" fill="#656d76">Cmd+Click any source,</text>
+  <text x="50" y="136" class="sans body" fill="#656d76">config, or Markdown link.</text>
+
+  <rect x="50" y="156" width="168" height="30" rx="6" fill="#eaeef2"/>
+  <text x="60" y="175" class="mono code-sm" fill="#0969da">file:///.../main.rs</text>
+
+  <rect x="50" y="198" width="168" height="48" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="62" y="217" class="sans time" fill="#848d97">DELEGATES VIA</text>
+  <text x="62" y="235" class="mono code-sm" fill="#1f2328">NSWorkspace.open</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 236 164 L 284 164" fill="none" stroke="#0969da" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="260" y="154" text-anchor="middle" class="sans time" fill="#656d76">UTI</text>
+
+  <!-- Card 2: RexNvim.app (Focus blue) -->
+  <rect x="292" y="68" width="234" height="196" rx="12" fill="#f0f7ff" stroke="#0969da" stroke-width="1.3"/>
+  <text x="310" y="96" class="sans h2" fill="#1f2328">RexNvim.app</text>
+  <text x="310" y="116" class="sans body" fill="#656d76">Native Swift helper (~10 ms)</text>
+
+  <rect x="310" y="132" width="198" height="32" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="322" y="152" class="mono code-sm" fill="#1f2328">1. parse path &amp; :line</text>
+
+  <rect x="310" y="172" width="198" height="32" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="322" y="192" class="mono code-sm" fill="#1f2328">2. walk up to .git root</text>
+
+  <rect x="310" y="212" width="198" height="32" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="322" y="232" class="mono code-sm" fill="#0969da">3. lastFocusedSession</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 526 164 L 574 164" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="550" y="154" text-anchor="middle" class="sans time" fill="#656d76">JSON</text>
+
+  <!-- Card 3: Rex Server API -->
+  <rect x="582" y="68" width="190" height="196" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="600" y="96" class="sans h2" fill="#1f2328">Rex Server</text>
+  <text x="600" y="116" class="sans body" fill="#656d76">Spawns pane in active</text>
+  <text x="600" y="134" class="sans body" fill="#656d76">session &amp; window.</text>
+
+  <rect x="600" y="152" width="154" height="28" rx="6" fill="#eaeef2"/>
+  <text x="610" y="170" class="mono code-sm" fill="#116329">session.new_layer</text>
+
+  <text x="600" y="201" class="sans time" fill="#848d97">CONFIGURABLE MODES</text>
+  <text x="600" y="220" class="mono code-sm" fill="#656d76">float · split · tab</text>
+  <text x="600" y="240" class="mono code-sm" fill="#656d76">exit.on_completion</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 772 164 L 820 164" fill="none" stroke="#1a7f37" stroke-width="1.9" marker-end="url(#arrow-green)"/>
+  <text x="796" y="154" text-anchor="middle" class="sans time" fill="#116329">focus</text>
+
+  <!-- Card 4: Floating Neovim (Green pass) -->
+  <rect x="828" y="68" width="200" height="196" rx="12" fill="#ecfdf3" stroke="#1a7f37" stroke-width="1.3"/>
+  <text x="846" y="96" class="sans h2" fill="#1f2328">Neovim Overlay</text>
+  <text x="846" y="118" class="sans body" fill="#656d76">Opens right over your</text>
+  <text x="846" y="136" class="sans body" fill="#656d76">pane with full repo LSP.</text>
+
+  <rect x="846" y="154" width="164" height="32" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.45"/>
+  <text x="858" y="174" class="mono code-sm" fill="#116329">nvim -- main.rs</text>
+
+  <rect x="846" y="204" width="164" height="26" rx="13" fill="#1a7f37" fill-opacity="0.14"/>
+  <text x="928" y="221" text-anchor="middle" class="sans pill" fill="#116329">:q dismisses overlay</text>
+
+  <text x="846" y="250" class="sans time" fill="#848d97">Helper exits cleanly in 0.5 s</text>
+
+  <!-- Divider -->
+  <line x1="32" y1="296" x2="1028" y2="296" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Bottom comparison strip: What macOS did before -->
+  <rect x="32" y="316" width="996" height="96" rx="12" fill="#fff1f0" stroke="#cf222e" stroke-opacity="0.55"/>
+  <text x="52" y="340" class="sans eyebrow" fill="#a40e26">WITHOUT REX-NVIM (STOCK MACOS LAUNCHSERVICES)</text>
+
+  <text x="52" y="366" class="sans body" fill="#1f2328">Clicking a file link hands the UTI straight to whatever macOS registered:</text>
+  <text x="52" y="390" class="mono code-sm" fill="#656d76">.md / .c / .py / .json / .yaml -&gt; Xcode (~3-8 s cold launch)   ·   .ts -&gt; video player   ·   .js -&gt; Chrome</text>
+
+  <rect x="846" y="352" width="164" height="28" rx="14" fill="#cf222e" fill-opacity="0.14"/>
+  <text x="928" y="370" text-anchor="middle" class="sans pill" fill="#a40e26">Slow · steals focus</text>
+</svg>
